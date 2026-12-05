@@ -17,7 +17,7 @@
       "industry": {
         "title": "Production-scale HD Map Autolabelling",
         "paragraphs": [
-          "Technical lead for HD map auto-labelling project spanning 10 million driving clips. Lead end-to-end model development, supported by full-time associates, and coordinate with product integration and data production teams to deliver models into production.",
+          "Technical lead for HD map auto-labelling project spanning 10 million driving clips. Lead 4–5 engineers and scientists to develop mapping model from end-to-end, define the technical direction and roadmap for the production pipeline, and partner with product integration and data production teams to bring models into production.",
           "The pipeline generates preliminary labels that human labellers refine with minor adjustments, accelerating annotation and reducing manual effort. The production line has contributed to approximately €3 billion in human-labelling cost reductions."
         ],
         "highlights": [
