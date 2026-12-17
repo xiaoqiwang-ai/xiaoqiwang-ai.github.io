@@ -33,7 +33,7 @@ function project(text,id){
  const first=body.match(/^.*?\.(?:\s|$)/)?.[0].trim()||body;
  const remaining=body.slice(first.length).trim();
  const paper=pubMap[id];
- const badge=/^(ICLR|CVPR|ICCV) \d{4}$/.test(paper?.venue) ? paper.venue : '';
+ const badge=title.match(/ \[(IEEE (?:CG&A|TVCG) \d{4})\]$/)?.[1] || (/^(ICLR|CVPR|ICCV) \d{4}$/.test(paper?.venue) ? paper.venue : '');
  const heading=badge && title.endsWith(' ['+badge+']') ? title.slice(0,-badge.length-3) : title;
  const paperStatus=id==='reactdrive'&&!paper?.url?`<span class="paper-status">${icon('clock')}<span>Paper coming soon</span></span>`:'';
  return `<article class="project" id="project-${id}"><h4>${e(heading)}${badge?` <span style="display:inline-block;vertical-align:middle;margin-left:.3em;padding:.25em .65em;border-radius:1em;font:600 .76rem/1.3 var(--ui-font);background:var(--accent-soft);color:var(--accent)">${e(badge)}</span>`:''}</h4><p>${e(first)}</p>${remaining||resultData[id]?`<button class="result-toggle" id="toggle-${id}" type="button" aria-expanded="true" aria-controls="results-${id}">Results &amp; approach <span class="toggle-sign" aria-hidden="true">+</span></button><div class="project-panel" id="results-${id}" role="region" aria-labelledby="toggle-${id}">${resultData[id]?renderChart(id,resultData):''}${remaining?`<p class="approach-copy">${e(remaining)}</p>`:''}</div>`:''}${paper?.url?external(paper.url,`Paper ${icon('arrow')}`,'text-link'):paperStatus}</article>`;
