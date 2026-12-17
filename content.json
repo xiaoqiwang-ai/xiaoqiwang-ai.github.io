@@ -58,6 +58,15 @@
   "yahoo": "Developed a self-supervised GNN model that learns webpage representations without crawling page content, supporting content understanding and user profiling for advertising and recommendation systems. Improved performance by at least 20% over the production model across three downstream tasks: webpage classification, gender classification, and age prediction.",
   "publications": [
     {
+      "id": "spatialmind",
+      "authors": "Feiran Wang, Xiaoqi Wang, Ziwei Li, Wenbin He, Yan Yan, Liu Ren",
+      "title": "From Sight to Foresight: Predictive Spatial Reasoning in Vision-Language Models",
+      "venue": "ICLR 2027",
+      "url": "https://arxiv.org/abs/2610.04139",
+      "category": "World models",
+      "group": "selected"
+    },
+    {
       "id": "reactdrive",
       "authors": "Yifan Wang, Xiaoqi Wang, Cho-Ying Wu, Wenbin He, Chenyu You, Liu Ren",
       "title": "ReactDrive: Self-Reactive Driving World Model",
@@ -70,7 +79,7 @@
       "id": "topoenhance",
       "authors": "Xiaoqi Wang, Dingyi Zhuang, David Paz, Wenbin He, Yucai Bai, Peng Zhou, Rui Zhang, Jinhua Zhao, Liu Ren",
       "title": "Refine Connections, Close the Gap: A Reliable Enhancement Framework for Driving Scene Topology",
-      "venue": "Submitted to ICLR 2027",
+      "venue": "Submitted to CVPR 2027",
       "url": "https://arxiv.org/abs/2610.11058",
       "category": "HD maps",
       "group": "selected"
@@ -79,18 +88,9 @@
       "id": "mapmergellm",
       "authors": "Ziwei Li, Yi-Tang Chen, Xiaoqi Wang, Wenbin He, Han-Wei Shen, Liu Ren",
       "title": "From Fragments to Global Maps: Learning Vectorized Map Aggregation with Large Language Models",
-      "venue": "Submitted to ICLR 2027",
+      "venue": "arXiv preprint, 2026",
       "url": "https://arxiv.org/abs/2610.02513",
       "category": "HD maps",
-      "group": "selected"
-    },
-    {
-      "id": "spatialmind",
-      "authors": "Feiran Wang, Xiaoqi Wang, Ziwei Li, Wenbin He, Yan Yan, Liu Ren",
-      "title": "From Sight to Foresight: Predictive Spatial Reasoning in Vision-Language Models",
-      "venue": "Submitted to ICLR 2027",
-      "url": "https://arxiv.org/abs/2610.04139",
-      "category": "World models",
       "group": "selected"
     },
     {
