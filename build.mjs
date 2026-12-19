@@ -71,21 +71,27 @@ const html=`<!doctype html>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/academic.css"><link rel="stylesheet" href="/assets/theme.css"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=20261101-6"><link rel="stylesheet" href="/assets/results.css">
 <script>try{if(localStorage.getItem('xiaoqi-theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
 <style>
-#news{background:var(--accent-soft);color:var(--ink);font:400 1rem/1.5 var(--ui-font)}
-#news .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1rem;padding-block:.85rem}
-#news h2{font:700 .8rem/1.4 var(--ui-font);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
-#news time{color:var(--muted);font-size:.875rem}
+#news{margin-top:24px;max-width:690px;color:var(--ink)}
+#news h2{font-size:1.2rem;margin-bottom:10px}
+#news ul{margin:0;padding:0;list-style:none;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;max-height:10rem;overflow-y:auto;scrollbar-width:thin;font:400 .96rem/1.55 var(--ui-font)}
+#news ul:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#news li{display:flex;align-items:baseline;gap:.25rem 1rem;padding:14px 18px}
+#news li+li{border-top:1px solid var(--line)}
+#news time{color:var(--muted);font-size:.875rem;white-space:nowrap}
 #news a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){#news li{flex-direction:column;padding:12px 14px}}
 </style>
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><nav class="nav-inner" aria-label="Main navigation"><span class="brand">Xiaoqi Wang</span><div class="nav-links" id="nav-links"><a href="#bio" class="active">About Me</a><a href="#research">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div><div class="nav-actions">${cvAvailable ? `<a class="nav-cv" href="${cv}" target="_blank" rel="noopener">CV ${icon('download')}</a>` : ''}<button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">${icon('moon')}</button><button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">${icon('menu')}</button></div></nav></header>
 <main id="main">
-<section id="news" aria-labelledby="news-title">
-  <div class="wrap"><h2 id="news-title">News</h2><time datetime="2026-12-17">Dec 2026</time>
-  <p>Our paper <a href="#project-spatialmind">SpatialMind</a> has been accepted to <strong>ICLR 2027</strong>!</p></div>
-</section>
 <section class="biography" id="bio"><div class="bio-layout wrap"><aside class="profile"><div class="avatar-wrapper">${portrait}</div><h1>Xiaoqi Wang</h1><p class="chinese-name" lang="zh-Hans">王筱淇</p><p class="pronouns">she / her</p><p class="role">Staff Research Scientist</p><p class="organization">Bosch AI Research Center</p><p class="location">Sunnyvale, California</p><div class="socials">${social('mailto:'+d.email,'Email Xiaoqi','mail')}${social(d.linkedin,'LinkedIn','linkedin')}${social(d.scholar,'Google Scholar','scholar')}</div></aside>
-<div class="bio-main">${heading('profile','About Me')}${d.summary.split(/\n\n+/).map(p=>`<p class="bio-copy">${e(p)}</p>`).join('')}${petGallery}${cvAvailable ? `<div class="bio-actions"><a class="primary-button" href="${cv}" target="_blank" rel="noopener">${icon('download')} Download CV</a></div>` : ''}
+<div class="bio-main">${heading('profile','About Me')}${d.summary.split(/\n\n+/).map(p=>`<p class="bio-copy">${e(p)}</p>`).join('')}<section id="news" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  <ul tabindex="0" aria-labelledby="news-title">
+    <li><time datetime="2026-12-17">Dec 2026</time><p>Our paper <a href="#project-spatialmind">SpatialMind</a> has been accepted to <strong>ICLR 2027</strong>!</p></li>
+  </ul>
+</section>
+${petGallery}${cvAvailable ? `<div class="bio-actions"><a class="primary-button" href="${cv}" target="_blank" rel="noopener">${icon('download')} Download CV</a></div>` : ''}
 ${heading('scholar','Education')}<div class="education-grid"><article class="education-item"><span class="education-date">2020 – 2024</span><h3>Ph.D. in Computer Science</h3><p>The Ohio State University</p><p class="education-note">Advisor: Prof. Han-Wei Shen</p></article><article class="education-item"><span class="education-date">2018 – 2019</span><h3>M.S. in Data Science</h3><p>Columbia University</p></article><article class="education-item"><span class="education-date">2013 – 2018</span><h3>Dual B.S. degrees in Machine Learning and Finance</h3><p>The Ohio State University</p></article></div>
 <div class="interests"><h3>Research interests</h3><div class="interest-list"><a href="#hd-maps">HD map generation</a><a href="#vision">Vision foundation models</a><a href="#world-models">Generative world models</a><a href="#world-models">3D spatial reasoning</a><a href="#graduate">GNNs &amp; visualization</a></div></div></div></div></section>
 <section class="section wrap" id="research"><div class="section-heading"><h2>Industry Experience &amp; Applied Research</h2><p class="section-tagline">Perceive. Understand. Anticipate.</p><p class="section-intro">My work spans HD map generation, vision foundation models, and predictive world models, with applications in autonomous driving and manufacturing.</p></div>${research}</section>
