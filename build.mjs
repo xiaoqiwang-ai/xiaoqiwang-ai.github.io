@@ -70,9 +70,20 @@ const html=`<!doctype html>
 <meta property="og:title" content="Xiaoqi Wang | Research Scientist"><meta property="og:description" content="Vision foundation models and autonomous driving. Research, publications, and experience."><meta property="og:type" content="website"><meta property="og:url" content="https://xiaoqiwang-ai.github.io/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/academic.css"><link rel="stylesheet" href="/assets/theme.css"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=20261101-6"><link rel="stylesheet" href="/assets/results.css">
 <script>try{if(localStorage.getItem('xiaoqi-theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+<style>
+#news{background:var(--accent-soft);color:var(--ink);font:400 1rem/1.5 var(--ui-font)}
+#news .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1rem;padding-block:.85rem}
+#news h2{font:700 .8rem/1.4 var(--ui-font);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+#news time{color:var(--muted);font-size:.875rem}
+#news a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><nav class="nav-inner" aria-label="Main navigation"><span class="brand">Xiaoqi Wang</span><div class="nav-links" id="nav-links"><a href="#bio" class="active">About Me</a><a href="#research">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#contact">Contact</a></div><div class="nav-actions">${cvAvailable ? `<a class="nav-cv" href="${cv}" target="_blank" rel="noopener">CV ${icon('download')}</a>` : ''}<button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">${icon('moon')}</button><button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">${icon('menu')}</button></div></nav></header>
 <main id="main">
+<section id="news" aria-labelledby="news-title">
+  <div class="wrap"><h2 id="news-title">News</h2><time datetime="2026-12-17">Dec 2026</time>
+  <p>Our paper <a href="#project-spatialmind">SpatialMind</a> has been accepted to <strong>ICLR 2027</strong>!</p></div>
+</section>
 <section class="biography" id="bio"><div class="bio-layout wrap"><aside class="profile"><div class="avatar-wrapper">${portrait}</div><h1>Xiaoqi Wang</h1><p class="chinese-name" lang="zh-Hans">王筱淇</p><p class="pronouns">she / her</p><p class="role">Staff Research Scientist</p><p class="organization">Bosch AI Research Center</p><p class="location">Sunnyvale, California</p><div class="socials">${social('mailto:'+d.email,'Email Xiaoqi','mail')}${social(d.linkedin,'LinkedIn','linkedin')}${social(d.scholar,'Google Scholar','scholar')}</div></aside>
 <div class="bio-main">${heading('profile','About Me')}${d.summary.split(/\n\n+/).map(p=>`<p class="bio-copy">${e(p)}</p>`).join('')}${petGallery}${cvAvailable ? `<div class="bio-actions"><a class="primary-button" href="${cv}" target="_blank" rel="noopener">${icon('download')} Download CV</a></div>` : ''}
 ${heading('scholar','Education')}<div class="education-grid"><article class="education-item"><span class="education-date">2020 – 2024</span><h3>Ph.D. in Computer Science</h3><p>The Ohio State University</p><p class="education-note">Advisor: Prof. Han-Wei Shen</p></article><article class="education-item"><span class="education-date">2018 – 2019</span><h3>M.S. in Data Science</h3><p>Columbia University</p></article><article class="education-item"><span class="education-date">2013 – 2018</span><h3>Dual B.S. degrees in Machine Learning and Finance</h3><p>The Ohio State University</p></article></div>
